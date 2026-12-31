@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
     // ====== HAR NAYE RESTAURANT KE LIYE BAS YE SETTINGS BADLEIN ======
     private static final String GROUP_ID = "-1006037021589";
     private static final String RESTAURANT_NAME = "SAJILO MART";
-    private static final String RESTAURANT_ADDRESS = "India";
+    private static final String RESTAURANT_ADDRESS = "Dubai";
     private static final String RESTAURANT_TRN = "100458921000003";
     private static final String OWNER_PHONE = "";
     private static final String RIDERS_JS = "[]";
