@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
     private WebView printWebView;
 
     // ====== HAR NAYE RESTAURANT KE LIYE BAS YE SETTINGS BADLEIN ======
-    private static final String GROUP_ID = "-6034701691";
+    private static final String GROUP_ID = "-1006037021589";
     private static final String RESTAURANT_NAME = "SAJILO MART";
     private static final String RESTAURANT_ADDRESS = "India";
     private static final String RESTAURANT_TRN = "100458921000003";
@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
     private static final String RIDERS_JS = "[]";
     // ===================================================================
 
-    private static final String GROUP_URL = "https://" + "web.telegram.org/k/#" + GROUP_ID;
+    private static final String GROUP_URL = "https://" + "web.telegram.org/k/#" + GROUP_ID.replaceFirst("^-100", "-");
     private static final String MANAGE_HTML =
         "<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\n" +
         "<style>\n" +
@@ -109,7 +109,7 @@ public class MainActivity extends Activity {
         "function draw(){var list=cfg.menu,n=list.filter(function(m){return m.off}).length,seen={};$('ta').textContent='✅ Active ('+(list.length-n)+')';$('td').textContent='⏸️ Deactivated ('+n+')';$('ta').className=off?'':'g';$('td').className=off?'g':'';$('list').textContent='';$('cats').textContent='';\n" +
         " ['Main Course','Grills & Kebabs','Biryani','Drinks & Desserts'].concat(list.map(function(m){return m.cat})).forEach(function(c){if(c&&!seen[c]){seen[c]=1;var o=document.createElement('option');o.value=c;$('cats').appendChild(o)}});\n" +
         " list.forEach(function(m,i){if(!!m.off!==off)return;var c=document.createElement('div');c.className='c';c.textContent=m.name+' | 1kg AED '+m.full+(m.half?' | 500g AED '+m.half:'')+(m.quarter?' | 250g AED '+m.quarter:'')+' | '+m.cat;\n" +
-        "  add(c,'✏️ Edit',function(){editing=m.name;$('n').value=m.name;$('f').value=m.full;$('h').value=m.half||'';$('q').value=m.quarter||'';$('cat').value=m.cat;$('d').value=m.desc||'';scrollTo(0,0)});\n" +
+                "  add(c,'✏️ Edit',function(){editing=m.name;$('n').value=m.name;$('f').value=m.full;$('h').value=m.half||'';$('q').value=m.quarter||'';$('cat').value=m.cat;$('d').value=m.desc||'';scrollTo(0,0)});\n" +
         "  add(c,m.off?'▶️ Activate':'⏸️ Deactivate',function(){var x=list.slice();x[i]=Object.assign({},m,{off:!m.off});save({menu:x})});\n" +
         "  add(c,'🗑️ Delete',function(){if(this.textContent.indexOf('again')<0){this.textContent='Tap again to delete';return}var x=list.slice();x.splice(i,1);save({menu:x})});$('list').appendChild(c)})}\n" +
         "$('view').onclick=function(){$('box').hidden=!$('box').hidden};$('ta').onclick=function(){off=false;draw()};$('td').onclick=function(){off=true;draw()};\n" +
@@ -435,7 +435,7 @@ public class MainActivity extends Activity {
                     "        <div id=\"t-rider-log-body\" style=\"padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;\"></div>" +
                     "      </div>" +
                     "    ';" +
-                    "    document.body.appendChild(rMod);" +
+                                       "    document.body.appendChild(rMod);" +
                     "    document.getElementById('t-rider-modal-btn').onclick = function() { window.tastroOpenRiderLog(); };" +
                     "    document.getElementById('t-rider-close').onclick = function() { rMod.style.display = 'none'; };" +
                     "    document.getElementById('t-rider-back-btn').onclick = function() { window.tastroOpenRiderLog(); };" +
@@ -560,7 +560,7 @@ public class MainActivity extends Activity {
                     "      localStorage.setItem('tastro_pos_counts', JSON.stringify(log)); window.tastroRenderCounts();" +
                     "    }, false);" +
                     "  }" +
-                           "    var t0 = Date.now(); var cv = setInterval(function() {" +
+                                              "    var t0 = Date.now(); var cv = setInterval(function() {" +
                     "      var a = document.querySelector('#auth-pages, .auth-pages'); var login = a && a.getClientRects().length > 0;" +
                     "      if (login || (document.querySelector('.bubble') && document.getElementById('t-rst-btn')) || Date.now() - t0 > 8000) { clearInterval(cv); setTimeout(function(){ window.TastroPrinter.hideCover(); }, login ? 0 : 900); }" +
                     "    }, 200);" +
